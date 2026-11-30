@@ -21,10 +21,6 @@ jobs:
       with:
         ssh-private-key: |
             ${{ secrets.FILE_PROCESSORS_DEPLOY_KEY }}
-
-    # python-gnupg is public, so fetch it over HTTPS instead of needing a deploy key
-    - name: Use HTTPS for python-gnupg
-      run: git config --global url."https://github.com/symon-ai/python-gnupg".insteadOf "ssh://git@github.com/symon-ai/python-gnupg"
           
     - name: Set up Python ${{matrix.python-version}}
       uses: actions/setup-python@v2

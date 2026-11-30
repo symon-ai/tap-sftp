@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "e0e401a01ed860ccdd910002900625a4e9ec37ab16959e1f50c0229bbc5386ca"
+            "sha256": "69e8e85532b78ab514cf8fe2f21e7bb22a7e0b3ca97adc94b30d46f7433a66e5"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -565,7 +565,7 @@
         "file-processors": {
             "git": "ssh://git@github.com/symon-ai/file-processors.git",
             "markers": "python_full_version > '3.13.0' and python_version < '4.0'",
-            "ref": "451f637ffa5342f9d41f8b3277dab6c83a8ac5b7"
+            "ref": "510943c689ec513d56ca375785c89faf57cfa94a"
         },
         "frozenlist": {
             "hashes": [
@@ -1286,7 +1286,7 @@
             "version": "==2.9.0.post0"
         },
         "python-gnupg": {
-            "git": "ssh://git@github.com/symon-ai/python-gnupg.git",
+            "git": "https://github.com/symon-ai/python-gnupg.git",
             "markers": "python_full_version > '3.13.0' and python_version < '4.0'",
             "ref": "8a0a89a58b7cc76b2dc8512f09f3b646401d017a"
         },
