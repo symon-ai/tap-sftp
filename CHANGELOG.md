@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.13.0
+  * WP-37267: Rebuild the scanner mirror (Pipfile, Pipfile.lock) from the Poetry runtime lock without the dev group. This removes certifi 2026.6.17 (CVE-2026-117611), which only the stale mirror listed; the runtime lock does not install certifi. No runtime dependency versions change.
+  * The app-api import-activity consumer must select connector tag v5.13.0 after release.
+
 ## 5.11.0
   * WP-36956: Require aiohttp >= 3.14.4 for CVE-2026-128127, CVE-2026-128128, CVE-2026-128130, and CVE-2026-128131; refresh the Poetry runtime lock and flattened scanner dependencies, including the required yarl update.
   * Release connector tag v5.11.0 before merging the paired app-api import-activity consumer update.
