@@ -21,7 +21,6 @@ jobs:
       with:
         ssh-private-key: |
             ${{ secrets.FILE_PROCESSORS_DEPLOY_KEY }}
-            ${{ secrets.PYTHON_GNUPG_DEPLOY_KEY }}
           
     - name: Set up Python ${{matrix.python-version}}
       uses: actions/setup-python@v2

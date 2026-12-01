@@ -791,7 +791,7 @@ devel = ["colorama", "json-spec", "jsonschema", "pylint", "pytest", "pytest-benc
 
 [[package]]
 name = "file-processors"
-version = "4.11.0"
+version = "4.13.0"
 description = "File processors for singer tap and targets."
 optional = false
 python-versions = ">3.13.0,<4.0"
@@ -808,7 +808,7 @@ fastjsonschema = "~2.14.1"
 openpyxl = "3.1.5"
 pandas = "2.3.3"
 paramiko = ">=5.0.0"
-python-gnupg = {git = "ssh://git@github.com/symon-ai/python-gnupg.git", tag = "v0.6.0"}
+python-gnupg = {git = "https://github.com/symon-ai/python-gnupg.git", tag = "v0.6.0"}
 s3fs = "2026.6.0"
 singer-python = "6.3.0"
 smart-open = "^7.5.0"
@@ -817,8 +817,8 @@ xlrd = "2.0.1"
 [package.source]
 type = "git"
 url = "ssh://git@github.com/symon-ai/file-processors.git"
-reference = "v4.11.0"
-resolved_reference = "451f637ffa5342f9d41f8b3277dab6c83a8ac5b7"
+reference = "v4.13.0"
+resolved_reference = "510943c689ec513d56ca375785c89faf57cfa94a"
 
 [[package]]
 name = "filelock"
@@ -1892,7 +1892,7 @@ develop = false
 
 [package.source]
 type = "git"
-url = "ssh://git@github.com/symon-ai/python-gnupg.git"
+url = "https://github.com/symon-ai/python-gnupg.git"
 reference = "v0.6.0"
 resolved_reference = "8a0a89a58b7cc76b2dc8512f09f3b646401d017a"
 
@@ -2532,4 +2532,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = ">3.13.0,<4.0"
-content-hash = "59fd0438075e34623d7d5f11320680aedf050519910fbea92c667859e3a3f4f4"
+content-hash = "4cb2425567e77f4accfcc8af5029e90703f7f0ecb440beee1601b7dc30f801a3"
