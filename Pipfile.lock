@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "69e8e85532b78ab514cf8fe2f21e7bb22a7e0b3ca97adc94b30d46f7433a66e5"
+            "sha256": "bc4fd0209ba0208f0020febbb5e42b38b1a987ecfb8cc91300533aa4c784e679"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -565,7 +565,7 @@
         "file-processors": {
             "git": "ssh://git@github.com/symon-ai/file-processors.git",
             "markers": "python_full_version > '3.13.0' and python_version < '4.0'",
-            "ref": "510943c689ec513d56ca375785c89faf57cfa94a"
+            "ref": "8d2e142b97b31b4b14dabd607babac19b78ffbbb"
         },
         "frozenlist": {
             "hashes": [
