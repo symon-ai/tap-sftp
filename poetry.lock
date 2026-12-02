@@ -817,8 +817,8 @@ xlrd = "2.0.1"
 [package.source]
 type = "git"
 url = "ssh://git@github.com/symon-ai/file-processors.git"
-reference = "WP-37263"
-resolved_reference = "eb155f621098d536be4848bbb0abe8e02f94b103"
+reference = "v4.14.0"
+resolved_reference = "8d2e142b97b31b4b14dabd607babac19b78ffbbb"
 
 [[package]]
 name = "filelock"
@@ -2532,4 +2532,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = ">3.13.0,<4.0"
-content-hash = "4c8bbb6682a1a216fa5c89f6b9620e86bc38ebf8791bc837585968c12558a6f7"
+content-hash = "cc47f5e6b48cfd10f163ccd9f438061c4f86dd857362a4b5f6a8f44f44905672"
