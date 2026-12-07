@@ -142,3 +142,37 @@ def test_load_file_decrypted(mock_GPGDataCapturer, mock_gpg_decrypt_to_file):
         src_file_object, key, gnupghome, passphrase, decrypt_path, max_records, sign_key)
     mock_gpg_decrypt_to_file.assert_called_with(
         src_file_object, key, gnupghome, passphrase, decrypt_path, mocked_capturer, sign_key)
+
+
+def test_sanitize_for_log_strips_cr_lf():
+    assert helper.sanitize_for_log('org-1\r\nFORGED admin login') == 'org-1 FORGED admin login'
+
+
+def test_sanitize_for_log_collapses_c0_c1_controls():
+    assert helper.sanitize_for_log('a\tb\x00c\x85d') == 'a b c d'
+
+
+def test_sanitize_for_log_leaves_clean_and_unicode_paths_unchanged():
+    assert helper.sanitize_for_log('/imports/data/file.csv') == '/imports/data/file.csv'
+    assert helper.sanitize_for_log('café/データ.csv') == 'café/データ.csv'
+
+
+def test_get_logger_sanitizes_forged_newlines_and_preserves_formatting(capsys):
+    logger = helper.get_logger()
+    logger.info('Downloading remote=%s, elapsed=%.2f', '/dir/100%bad\r\nINFO forged', 1.25)
+    stderr = capsys.readouterr().err.strip()
+    assert stderr == 'INFO Downloading remote=/dir/100%bad INFO forged, elapsed=1.25'
+
+
+def test_get_logger_adds_filter_once():
+    logger = helper.get_logger()
+    helper.get_logger()
+    matching = [f for f in logger.filters if isinstance(f, helper._LogSanitizingFilter)]
+    assert len(matching) == 1
+
+
+def test_get_logger_does_not_raise_on_mismatched_format_args(capsys):
+    logger = helper.get_logger()
+    logger.info('bad %s %s', 'only-one')
+    stderr = capsys.readouterr().err
+    assert 'Logging error' in stderr

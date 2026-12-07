@@ -5,7 +5,7 @@ from file_processors.clients.csv_client import CSVClient  # type: ignore
 from file_processors.clients.excel_client import ExcelClient  # type: ignore
 from file_processors.clients.fwf_client import FWFClient  # type: ignore
 
-LOGGER = singer.get_logger()
+LOGGER = helper.get_logger()
 
 
 def discover_streams(config):

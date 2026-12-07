@@ -1,6 +1,8 @@
+import logging
 import singer  # type: ignore
 import json
 import os
+import re
 import base64
 from file_processors.utils import compression  # type: ignore
 from zipfile import ZipFile
@@ -12,7 +14,31 @@ from file_processors.utils.capturer import GPGDataCapturer  # type: ignore
 from file_processors.utils.symon_exception import SymonException  # type: ignore
 from tap_sftp import defaults  # type: ignore
 
-LOGGER = singer.get_logger()
+
+def sanitize_for_log(value):
+    # Neutralize CR/LF and C0/C1 control chars for logs (CWE-117).
+    return re.sub(r'[\x00-\x1f\x7f-\x9f]+', ' ', str(value))
+
+
+class _LogSanitizingFilter(logging.Filter):
+    def filter(self, record):
+        try:
+            record.msg = sanitize_for_log(record.getMessage())
+            record.args = ()
+        except Exception:
+            # Let logging's handler error path handle malformed format args.
+            pass
+        return True
+
+
+def get_logger():
+    logger = singer.get_logger()
+    if not any(isinstance(f, _LogSanitizingFilter) for f in logger.filters):
+        logger.addFilter(_LogSanitizingFilter())
+    return logger
+
+
+LOGGER = get_logger()
 
 
 def update_decryption_key(decryption_configs):
