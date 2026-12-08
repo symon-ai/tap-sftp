@@ -22,7 +22,7 @@ optional = true
 
 [tool.poetry.group.dev.dependencies]
 tox = "3.25.1"
-filelock = "4.2.1"
+filelock = "4.3.0"
 virtualenv = "21.14.9"
 pytest = "9.0.3"
 coverage = "6.4.4"
