@@ -14,7 +14,7 @@ from file_processors.utils import decrypt, find_encoding  # type: ignore
 from file_processors.utils.symon_exception import SymonException # type: ignore
 from tap_sftp import helper
 
-LOGGER = singer.get_logger()
+LOGGER = helper.get_logger()
 logging.getLogger("paramiko").setLevel(logging.CRITICAL)
 
 SFTP_TRANSPORT_WINDOW_SIZE = 2 * 1024 * 1024

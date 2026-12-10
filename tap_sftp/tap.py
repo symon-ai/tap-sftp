@@ -8,6 +8,7 @@ from file_processors.utils.stat_collector import FILE_SYNC_STATS  # type: ignore
 from file_processors.utils.np_encoder import NpEncoder  # type: ignore
 from file_processors.utils.symon_exception import SymonException # type: ignore
 from tap_sftp import discover
+from tap_sftp import helper
 from tap_sftp import sync
 
 REQUIRED_CONFIG_KEYS = ["username", "port", "host", "tables", "start_date"]
@@ -16,7 +17,7 @@ REQUIRED_COMMON_TABLE_SPEC_CONFIG_KEYS = [
     "file_type", "search_prefix", "search_pattern"]
 REQUIRED_CSV_TABLE_SPEC_CONFIG_KEYS = ["table_name"]
 
-LOGGER = singer.get_logger()
+LOGGER = helper.get_logger()
 
 # for symon error logging
 ERROR_START_MARKER = '[tap_error_start]'

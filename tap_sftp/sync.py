@@ -11,7 +11,7 @@ from file_processors.clients.fwf_client import FWFClient  # type: ignore
 from file_processors.utils.symon_exception import SymonException  # type: ignore
 import re
 
-LOGGER = singer.get_logger()
+LOGGER = helper.get_logger()
 
 
 def stream_is_selected(mdata):
